@@ -202,20 +202,20 @@ footer {
     <div class="summary">**Student Data Analysis Report**
 
 **Overview:**
-This report provides an analysis of the university’s student dataset, encompassing {{ $json.TotalStudents }} total records across {{ $json.TotalCities }} cities. The data offers insights into student demographics, geographic distribution, and departmental enrollment.
+This report provides a comprehensive summary of the current student dataset. It highlights key demographic trends, departmental distributions, and data integrity metrics to assist university management in strategic planning.
 
 **Key Findings:**
-The university has a total of {{ $json.TotalStudents }} students with an average age of {{ $json.AverageAge }}. The gender distribution consists of {{ $json.MaleStudents }} male students and {{ $json.FemaleStudents }} female students. Based on these figures, males represent [Calculate: (Male/Total)*100]% of the student body, while females represent [Calculate: (Female/Total)*100]%. 
+The dataset contains a total of **{{ $json.TotalStudents }}** student records. A demographic analysis reveals a gender distribution of **{{ $json.MaleStudents }}** male students and **{{ $json.FemaleStudents }}** female students. Based on these figures, males represent approximately **[Calculate %]** of the population, while females make up **[Calculate %]**. The average student age is **{{ $json.AverageAge }}**, indicating the typical maturity level of the student body.
 
 **Location and Department Analysis:**
-Students are spread across {{ $json.TotalCities }} locations. The top three cities with the highest student concentration are [List top 3 from StudentCountByLocation]. Similarly, the departments with the highest enrollment include [List top departments from StudentCountByDepartment].
+Students are recruited from **{{ $json.TotalCities }}** different cities. The top three locations with the highest student density are **[City 1]**, **[City 2]**, and **[City 3]**. Regarding academic interest, the **[Department 1]** and **[Department 2]** departments show the highest enrollment numbers, identifying them as primary areas of institutional focus.
 
 **Data Quality:**
-The dataset contains {{ $json.DuplicateRecords }} duplicate records and {{ $json.MissingCities }} missing city entries. If the Unique Students count is 0 despite a total count of {{ $json.TotalStudents }}, this indicates a critical data mapping error regarding Student IDs.
+There are **{{ $json.DuplicateRecords }}** duplicate records and **{{ $json.MissingCities }}** entries with missing location data. If the unique student count is 0 despite a high total count, this indicates a critical Student ID mapping error that requires immediate technical review.
 
 **Recommendations:**
-1. **Cleanse Existing Data:** Implement a data validation process to resolve the {{ $json.DuplicateRecords }} duplicates and fill the {{ $json.MissingCities }} missing city values.
-2. **Audit Registration Systems:** Investigate the potential Student ID mapping issue to ensure that unique student counts are captured accurately in future reports.</div>
+1. **Improve Data Entry:** Implement mandatory fields and validation checks during registration to eliminate missing city data and duplicate IDs.
+2. **Targeted Recruitment:** Use the location analysis to allocate marketing resources toward the top-performing cities to sustain enrollment.</div>
   </section>
 </main>
 
