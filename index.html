@@ -357,7 +357,7 @@ footer {
     distribution, locations and data insights.
   </p>
   <div class="hero-meta">
-    Report generated: 2026-11-30 19:44 UTC
+    Report generated: 2026-12-01 17:24 UTC
   </div>
 </header>
 
@@ -536,19 +536,19 @@ footer {
 
     <div class="analysis-panel">
       <h3>Student Data Analysis Report</h3>
-<h3>Overview:</h3>
-<p>This report provides a concise analysis of the current student dataset, focusing on demographics, geographic distribution, and data integrity to support university management decisions.</p>
-<h3>Key Findings:</h3>
-<p>The dataset contains a total of <strong>{{ $json.TotalStudents }}</strong> students. Regarding gender distribution, there are <strong>{{ $json.MaleStudents }}</strong> male students and <strong>{{ $json.FemaleStudents }}</strong> female students. This results in a gender split of approximately <strong>[Calculate: MaleStudents/TotalStudents * 100]%</strong> male and <strong>[Calculate: FemaleStudents/TotalStudents * 100]%</strong> female. The average age of the student body is <strong>{{ $json.AverageAge }}</strong> years.</p>
-<h3>Location and Department Analysis:</h3>
-<p>Students are spread across <strong>{{ $json.TotalCities }}</strong> cities. Based on the provided location data, the top three cities with the highest enrollment are <strong>[Insert Top City 1, 2, and 3 from StudentCountByLocation]</strong>. Academically, the departments with the highest student concentration include <strong>[Insert Top Departments from StudentCountByDepartment]</strong>.</p>
-<h3>Data Quality:</h3>
-<p>There are <strong>{{ $json.DuplicateRecords }}</strong> duplicate records and <strong>{{ $json.MissingCities }}</strong> missing city entries. Notably, if the Unique Students count is 0 while the Total Students count is greater than 0, this indicates a critical Student ID mapping problem that requires immediate investigation.</p>
-<h3>Recommendations:</h3>
-<ul>
-<li><strong>Data Cleansing:</strong> Initiate a process to remove the <strong>{{ $json.DuplicateRecords }}</strong> duplicate entries to ensure the accuracy of enrollment reports.</li>
-<li><strong>Information Recovery:</strong> Contact students with missing location data to fill the <strong>{{ $json.MissingCities }}</strong> empty city fields for better regional planning.</li>
-</ul>
+<h3>Overview</h3>
+<p>This report summarizes the university&#39;s student dataset, evaluating demographics, geographic distribution, and departmental enrollment based on {{ $json.TotalStudents }} total student records.</p>
+<h3>Key Findings</h3>
+<p>The university currently identifies {{ $json.UniqueStudents }} unique students with an average age of {{ $json.AverageAge }}. The gender distribution consists of {{ $json.MaleStudents }} male students and {{ $json.FemaleStudents }} female students. Based on the total records, males represent approximately {{ (($json.MaleStudents / $json.TotalStudents) * 100).toFixed(1) }}% of the population, while females account for {{ (($json.FemaleStudents / $json.TotalStudents) * 100).toFixed(1) }}%.</p>
+<h3>Location and Department Analysis</h3>
+<p>Students are spread across {{ $json.TotalCities }} cities. The top three cities by student count are {{ $json.StudentCountByLocation[0]?.City }}, {{ $json.StudentCountByLocation[1]?.City }}, and {{ $json.StudentCountByLocation[2]?.City }}. Similarly, the most populated academic departments are {{ $json.StudentCountByDepartment[0]?.Department }}, {{ $json.StudentCountByDepartment[1]?.Department }}, and {{ $json.StudentCountByDepartment[2]?.Department }}.</p>
+<h3>Data Quality</h3>
+<p>Data integrity issues were identified, including {{ $json.DuplicateRecords }} duplicate records and {{ $json.MissingCities }} missing city entries. If the unique student count is 0 while total students exceed 0, this indicates a significant Student ID mapping problem.</p>
+<h3>Recommendations</h3>
+<ol>
+<li>Perform a data cleansing exercise to remove the {{ $json.DuplicateRecords }} duplicates and resolve Student ID mapping inconsistencies.</li>
+<li>Implement mandatory city fields in the registration portal to address the {{ $json.MissingCities }} missing records for better geographic planning.</li>
+</ol>
     </div>
   </section>
 
