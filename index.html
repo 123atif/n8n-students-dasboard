@@ -357,7 +357,7 @@ footer {
     distribution, locations and data insights.
   </p>
   <div class="hero-meta">
-    Report generated: 2026-12-01 17:37 UTC
+    Report generated: 2026-12-05 12:38 UTC
   </div>
 </header>
 
@@ -519,21 +519,16 @@ footer {
     </div>
 
     <div class="analysis-panel">
-      <p>I cannot generate the Student Data Analysis Report because the prompt contains unresolved template placeholders (e.g., `{{ $json.TotalStudents }}`) instead of actual data values. Per the instructions to use only the provided KPI data and not invent numbers, I need the populated values to complete the analysis.</p>
-<p>Specifically, the following data fields are missing or unresolved:</p>
+      <p>I cannot generate the Student Data Analysis Report yet because the KPI data has not been populated. All the fields in your message currently contain unresolved template placeholders (for example, `{{ $json.TotalStudents }}` and `{{ JSON.stringify($json.StudentCountByLocation, null, 2) }}`) rather than actual values.</p>
+<p>Since the rules require using only the provided data without inventing numbers, please provide the resolved values for:</p>
 <ul>
-<li>`TotalStudents`</li>
-<li>`UniqueStudents`</li>
-<li>`DuplicateRecords`</li>
-<li>`MaleStudents`</li>
-<li>`FemaleStudents`</li>
-<li>`AverageAge`</li>
-<li>`TotalCities`</li>
-<li>`MissingCities`</li>
+<li>`TotalStudents`, `UniqueStudents`, `DuplicateRecords`</li>
+<li>`MaleStudents`, `FemaleStudents`, `AverageAge`</li>
+<li>`TotalCities`, `MissingCities`</li>
 <li>`StudentCountByLocation`</li>
 <li>`StudentCountByDepartment`</li>
 </ul>
-<p>Please provide the resolved KPI values or paste the actual JSON data, and I will immediately generate the 150–200 word report following your exact format.</p>
+<p>Once you share the populated data (or paste the JSON output), I will generate the 150–200 word report following your exact format and instructions.</p>
     </div>
   </section>
 
