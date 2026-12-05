@@ -519,8 +519,19 @@ footer {
     </div>
 
     <div class="analysis-panel">
-      <p>I cannot generate the Student Data Analysis Report because the prompt contains unrendered template placeholders (such as `{{ $json.TotalStudents }}` and `{{ JSON.stringify($json.StudentCountByLocation, null, 2) }}`) instead of actual KPI values.</p>
-<p>Since I must only use provided data and cannot invent numbers, percentages, cities, or departments, please share the populated KPI values (or ensure your workflow tool evaluates the expressions before sending the prompt), and I will generate the report in the requested format.</p>
+      <p>I cannot generate the Student Data Analysis Report yet because the KPI values in your prompt are unresolved template placeholders (e.g., `{{ $json.TotalStudents }}`, `{{ $json.StudentCountByLocation }}`, etc.) rather than actual data.</p>
+<p>To avoid inventing numbers or making assumptions, please provide the resolved values for the following fields:</p>
+<ul>
+<li><strong>Total Students</strong></li>
+<li><strong>Unique Students</strong></li>
+<li><strong>Duplicate Records</strong></li>
+<li><strong>Male Students</strong> and <strong>Female Students</strong></li>
+<li><strong>Average Age</strong></li>
+<li><strong>Total Cities</strong> and <strong>Missing Cities</strong></li>
+<li><strong>Students by Location</strong> (`StudentCountByLocation` JSON/counts)</li>
+<li><strong>Students by Department</strong> (`StudentCountByDepartment` JSON/counts)</li>
+</ul>
+<p>Once you share the populated KPI data (or the evaluated JSON output), I will generate the 150–200 word report following your exact format and rules.</p>
     </div>
   </section>
 
